@@ -19,7 +19,9 @@ jobs:
         with:
           gradle-version: '8.7'
       - name: Unpack project
-        run: unzip -o "*.zip"
+        run: |
+          unzip -o "*.zip"
+          sed -i 's/padding = 18/setPadding(18, 18, 18, 18)/g' BeatForgeStudio/app/src/main/java/com/beatforge/studio/MainActivity.kt
       - name: Build Debug APK
         working-directory: BeatForgeStudio
         run: gradle assembleDebug
