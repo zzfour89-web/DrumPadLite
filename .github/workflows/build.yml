@@ -18,10 +18,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - name: Unpack project
+      - name: Unpack and patch
         run: |
           unzip -o "*.zip"
-          sed -i 's/padding = 18/setPadding(18, 18, 18, 18)/g' BeatForgeStudio/app/src/main/java/com/beatforge/studio/MainActivity.kt
+          sed -i 's/pad\.rackSteps\[/pat.rackSteps[pad.id][/g' BeatForgeStudio/app/src/main/java/com/beatforge/studio/AudioEngine.kt BeatForgeStudio/app/src/main/java/com/beatforge/studio/OfflineRenderer.kt
       - name: Build Debug APK
         working-directory: BeatForgeStudio
         run: gradle assembleDebug
